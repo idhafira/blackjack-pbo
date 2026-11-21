@@ -11,7 +11,7 @@ Game ini **tidak menggunakan taruhan, uang, atau chip** (tidak ada unsur judi), 
 | 2 | Yazid Ikram Muzakir       | C050425038 | `logika.py` (hitung nilai, blackjack, bust, pemenang)    |
 | 3 | Rizma Sabina              | C050425045 | `pemain.py` (input nama, Hit/Stand, validasi input)      |
 | 4 | Varel Timothy Sahabang    | C050425037 | `dealer.py` (giliran dealer otomatis, hasil ronde)       |
-| 5 | Muhammad Idhafi Ramadhan  | C050425010 | `main.py` (menu, alur ronde, papan skor)                 |
+| 5 | Muhammad Idhafi Ramadhan  | C050425010 | `main.py` (menu, alur ronde, papan skor, riwayat skor)   |
 
 **Mata Kuliah:** *PEMROGRAMAN BERBASIS OBJEK*\
 **Dosen pengampu:** *WANVY ARIFHA SAPUTRA, M. Kom.*\
@@ -26,6 +26,7 @@ Game ini **tidak menggunakan taruhan, uang, atau chip** (tidak ada unsur judi), 
 - Dealer otomatis: ambil kartu jika total < 17, berhenti jika total ≥ 17
 - Kartu kedua dealer tertutup sampai giliran dealer
 - Papan skor (menang, kalah, seri, blackjack, persentase menang)
+- Riwayat skor disimpan ke file `riwayat_skor.txt` saat keluar dari game dan bisa dilihat lewat menu
 - Menu utama dan halaman aturan permainan
 
 ## ▶️ Cara Menjalankan
@@ -56,15 +57,24 @@ Game ini **tidak menggunakan taruhan, uang, atau chip** (tidak ada unsur judi), 
 7. **Blackjack** adalah total 21 dengan 2 kartu pertama.
 8. Tidak ada taruhan atau uang, hanya skor.
 
+## 📋 Menu Permainan
+
+1. Main
+2. Aturan Permainan
+3. Lihat Skor Sekarang
+4. Lihat Riwayat Skor (file)
+5. Keluar (skor otomatis disimpan ke `riwayat_skor.txt`)
+
 ## 📁 Struktur Proyek
 
 ```
 .
-├── main.py       # Program utama, menu, skor
-├── kartu.py      # Dek dan tampilan kartu
-├── logika.py     # Aturan nilai dan penentu pemenang
-├── pemain.py     # Giliran dan input pemain
-├── dealer.py     # Giliran dealer dan hasil ronde
+├── main.py             # Program utama, menu, skor, riwayat
+├── kartu.py            # Dek dan tampilan kartu
+├── logika.py           # Aturan nilai dan penentu pemenang
+├── pemain.py           # Giliran dan input pemain
+├── dealer.py           # Giliran dealer dan hasil ronde
+├── riwayat_skor.txt    # Dibuat otomatis setelah bermain
 └── README.md
 ```
 
