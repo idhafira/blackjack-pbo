@@ -11,7 +11,7 @@ Game ini **tidak menggunakan taruhan, uang, atau chip** (tidak ada unsur judi), 
 | 2 | Yazid Ikram Muzakir       | C050425038 | `logika.py` (hitung nilai, blackjack, bust, pemenang)    |
 | 3 | Rizma Sabina              | C050425045 | `pemain.py` (input nama, Hit/Stand, validasi input)      |
 | 4 | Varel Timothy Sahabang    | C050425037 | `dealer.py` (giliran dealer otomatis, hasil ronde)       |
-| 5 | Muhammad Idhafi Ramadhan  | C050425010 | `main.py` (menu, alur ronde, papan skor, riwayat skor)   |
+| 5 | Muhammad Idhafi Ramadhan  | C050425010 | `main.py` (menu, alur ronde, papan skor)                 |
 
 **Mata Kuliah:** *PEMROGRAMAN BERBASIS OBJEK*\
 **Dosen pengampu:** *WANVY ARIFHA SAPUTRA, M. Kom.*\
@@ -21,12 +21,11 @@ Game ini **tidak menggunakan taruhan, uang, atau chip** (tidak ada unsur judi), 
 
 - Dek 52 kartu yang dikocok acak setiap ronde
 - Aksi pemain **Hit** dan **Stand** dengan validasi input
-- Nilai As otomatis bernilai 1 atau 11
+- Kartu As selalu bernilai 11 (sesuai ketentuan dosen)
 - Deteksi **Blackjack** dan **Bust**
 - Dealer otomatis: ambil kartu jika total < 17, berhenti jika total ≥ 17
 - Kartu kedua dealer tertutup sampai giliran dealer
 - Papan skor (menang, kalah, seri, blackjack, persentase menang)
-- Riwayat skor disimpan ke file `riwayat_skor.txt`
 - Menu utama dan halaman aturan permainan
 
 ## ▶️ Cara Menjalankan
@@ -49,7 +48,7 @@ Game ini **tidak menggunakan taruhan, uang, atau chip** (tidak ada unsur judi), 
 ## 🎮 Aturan Permainan
 
 1. Tujuan: total kartu mendekati **21** tanpa melebihinya.
-2. Kartu 2-10 sesuai angka, J/Q/K bernilai 10, As bernilai 11 atau 1.
+2. Kartu 2-10 sesuai angka, J/Q/K bernilai 10, **As selalu bernilai 11**.
 3. Pemain dan dealer masing-masing mendapat 2 kartu di awal.
 4. Pemain memilih **Hit** (ambil kartu) atau **Stand** (berhenti).
 5. Total lebih dari 21 disebut **Bust** dan langsung kalah.
