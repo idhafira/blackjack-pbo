@@ -13,8 +13,8 @@ Game ini **tidak menggunakan taruhan, uang, atau chip** (tidak ada unsur judi), 
 | 4 | Varel Timothy Sahabang    | C050425037 | `dealer.py` (giliran dealer otomatis, hasil ronde)       |
 | 5 | Muhammad Idhafi Ramadhan  | C050425010 | `main.py` (menu, alur ronde, papan skor, riwayat skor)   |
 
-**Mata Kuliah:** *PEMROGRAMAN BERBASIS OBJEK*
-**Dosen pengampu:** *WANVY ARIFHA SAPUTRA, M. Kom.*
+**Mata Kuliah:** *PEMROGRAMAN BERBASIS OBJEK*\
+**Dosen pengampu:** *WANVY ARIFHA SAPUTRA, M. Kom.*\
 **Kelas / Program Studi:** *3B / Sistem Informasi Kota Cerdas*
 
 ## ✨ Fitur
@@ -67,15 +67,6 @@ Game ini **tidak menggunakan taruhan, uang, atau chip** (tidak ada unsur judi), 
 ├── pemain.py     # Giliran dan input pemain
 ├── dealer.py     # Giliran dealer dan hasil ronde
 └── README.md
-```
-
-## 🧪 Menguji Per Modul
-
-Setiap modul bisa diuji sendiri, contohnya:
-
-```bash
-python logika.py
-python kartu.py
 ```
 
 ## 📸 Contoh Tampilan
