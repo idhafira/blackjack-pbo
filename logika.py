@@ -1,6 +1,5 @@
 # Nilai kartu poker
 NILAI_KARTU = {
-    "1": 1,
     "2": 2,
     "3": 3,
     "4": 4,
@@ -15,29 +14,20 @@ NILAI_KARTU = {
     "K": 10,
     "A": 11,
 }
-
-# Menghitung total nilai kartu di tangan
+# Menghitung total nilai kartu di tangan dari list kartu
 def hitung_nilai_tangan(daftar_kartu):
   total = 0
-  jumlah_as = 0
-
   for kartu in daftar_kartu:
-    nilai_str = kartu[:-1]  # Membuang simbol jenis kartu (♠, ♥, ♦, ♣)
+    # kartu[0] mengambil nilai kartu dari tuple ('K', '♠') -> 'K'
+    nilai_str = kartu[0] if isinstance(kartu, tuple) else kartu[:-1]
     total += NILAI_KARTU[nilai_str]
-    if nilai_str == "A":
-      jumlah_as += 1
-
-  while total > 21 and jumlah_as > 0:
-    total -= 10
-    jumlah_as -= 1
-
   return total
 
-# Mengecek apakah pemain/dealer mendapat Blackjack
+# Mengecek apakah tangan mendapat Blackjack
 def cek_blackjack(daftar_kartu):
   return len(daftar_kartu) == 2 and hitung_nilai_tangan(daftar_kartu) == 21
 
-# Mengecek apakah total nilai kartu melebihi 21 (Bust)
+# Mengecek apakah total nilai tangan melebihi 21 (Bust)
 def cek_bust(daftar_kartu):
   return hitung_nilai_tangan(daftar_kartu) > 21
 
