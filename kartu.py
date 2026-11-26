@@ -40,20 +40,10 @@ def teks_tangan(tangan):
     return " ".join(teks(k) for k in tangan)
 
 
-def poin(kartu):
-    """Nilai blackjack: J/Q/K = 10, A = 11, lainnya sesuai angka."""
-    nilai = kartu[0]
-    if nilai == "A":
-        return 11
-    if nilai in ("J", "Q", "K"):
-        return 10
-    return int(nilai)
-
-
 if __name__ == "__main__":
     dek = buat_dek()
     bekas = []
     kocok(dek)
 
     tangan = bagikan(dek, bekas, 2)
-    print("Tangan:", teks_tangan(tangan), "| Total:", sum(poin(k) for k in tangan))
+    print("Tangan:", teks_tangan(tangan))
