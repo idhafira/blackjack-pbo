@@ -14,8 +14,8 @@ Proyek ini punya dua versi dalam satu repository:
 
 | No | Nama | NIM | Modul Versi Terminal |
 |----|------|-----|----------------------|
-| 1 | Cantika Nurul Latifah     | C050425021 | `kartu.py` (dek, kocok, bagikan kartu, tampilan kartu) |
-| 2 | Yazid Ikram Muzakir       | C050425038 | `logika.py` (hitung nilai, blackjack, bust, pemenang, pesan hasil) |
+| 1 | Yazid Ikram Muzakir       | C050425021 | `kartu.py` (dek, kocok, bagikan kartu, tampilan kartu) |
+| 2 | Cantika Nurul Latifah     | C050425038 | `logika.py` (hitung nilai, blackjack, bust, pemenang, pesan hasil) |
 | 3 | Rizma Sabina              | C050425045 | `pemain.py` (input nama, Hit/Stand, validasi input) |
 | 4 | Varel Timothy Sahabang    | C050425037 | `dealer.py` (giliran dealer otomatis, hasil ronde) |
 | 5 | Muhammad Idhafi Ramadhan  | C050425010 | `main.py` (menu, alur ronde, papan skor) |
