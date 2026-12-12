@@ -6,8 +6,8 @@ Game **Blackjack** berbasis terminal yang dibuat dengan Python untuk tugas **UTS
 
 | No | Nama                     | NIM        | Modul yang Dikerjakan                                  |
 | -- | ------------------------ | ---------- | ------------------------------------------------------ |
-| 1  | Cantika Nurul Latifah    | C050425021 | `kartu.py` (dek, kocok, ambil kartu, tampilan kartu)   |
-| 2  | Yazid Ikram Muzakir      | C050425038 | `logika.py` (hitung nilai, blackjack, bust, pemenang)  |
+| 1  | Yazid Ikram Muzakir    | C050425021 | `kartu.py` (dek, kocok, ambil kartu, tampilan kartu)   |
+| 2  | Cantika Nurul Latifah      | C050425038 | `logika.py` (hitung nilai, blackjack, bust, pemenang)  |
 | 3  | Rizma Sabina             | C050425045 | `pemain.py` (input nama, Hit/Stand, validasi input)    |
 | 4  | Varel Timothy Sahabang   | C050425037 | `dealer.py` (giliran dealer otomatis, hasil ronde)     |
 | 5  | Muhammad Idhafi Ramadhan | C050425010 | `main.py` (menu, alur ronde, papan skor, riwayat skor) |
