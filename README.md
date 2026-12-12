@@ -158,5 +158,5 @@ Setelah selesai, kembali ke versi terbaru dengan `git checkout master`.
 4. Jangan meng-commit `.venv/`, `db.sqlite3`, dan `__pycache__/` (sudah ada di `.gitignore`).
 
 ## 📄 Catatan
- 
+
 Proyek ini dibuat untuk keperluan tugas kuliah dan tidak untuk tujuan komersial maupun perjudian.
