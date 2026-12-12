@@ -126,7 +126,6 @@ def menu_utama():
     tampilkan_judul()
     nama = input_nama_pemain()
     skor = buat_skor_awal()
-    menu_sah = ("1", "2", "3", "4")
 
     jalan = True
     while jalan:
@@ -139,21 +138,20 @@ def menu_utama():
         print("4. Keluar")
         pilihan = input("\nPilih menu (1-4): ")
 
-        if pilihan in menu_sah:
-            match pilihan:
-                case "1":
-                    sesi_permainan(nama, skor)
-                case "2":
-                    tampilkan_aturan()
-                case "3":
+        match pilihan:
+            case "1":
+                sesi_permainan(nama, skor)
+            case "2":
+                tampilkan_aturan()
+            case "3":
+                tampilkan_skor(nama, skor)
+            case "4":
+                if total_ronde(skor) > 0:
                     tampilkan_skor(nama, skor)
-                case "4":
-                    if total_ronde(skor) > 0:
-                        tampilkan_skor(nama, skor)
-                    print("Terima kasih sudah bermain!")
-                    jalan = False
-        else:
-            input("Pilihan tidak valid. Tekan Enter untuk lanjut...")
+                print("Terima kasih sudah bermain!")
+                jalan = False
+            case _:
+                input("Pilihan tidak valid. Tekan Enter untuk lanjut...")
 
 
 # Program dimulai dari sini
