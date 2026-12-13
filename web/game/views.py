@@ -10,7 +10,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from .forms import NamaForm
 from .kartu import dari_session, ke_session
 from .pemain import aksi_hit, status_tangan
-from .ronde import mulai_ronde
+from .ronde import mulai_ronde, simpan_ronde_ke_session
 
 
 @require_http_methods(["GET", "POST"])
@@ -21,15 +21,14 @@ def mulai(request):
     if request.method == "POST" and form.is_valid():
         ronde = mulai_ronde(form.cleaned_data["nama"], request.session.get("skor"))
 
-        for kunci in ("dek", "bekas", "tangan_pemain", "tangan_dealer"):
-            request.session[kunci] = ke_session(ronde[kunci])
-
-        request.session["nama"] = ronde["nama"]
-        request.session["skor"] = ronde["skor"]
-        request.session["ronde_aktif"] = True
+        simpan_ronde_ke_session(request.session, ronde)
         request.session["giliran_selesai"] = False
 
-        # Blackjack di awal langsung ke giliran dealer
+        # Blackjack di awal (pemain atau dealer): ronde langsung selesai
+        if ronde["ronde_selesai"]:
+            return redirect("hasil")
+
+        # Sudah bust atau 21 sejak awal: lanjut ke dealer
         if status_tangan(ronde["tangan_pemain"]) != "lanjut":
             request.session["giliran_selesai"] = True
             return redirect("dealer")

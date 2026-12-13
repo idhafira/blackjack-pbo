@@ -44,7 +44,7 @@ def aksi_stand(tangan_pemain):
     """Mengakhiri giliran dan mengembalikan total nilai pemain."""
     return hitung_nilai_tangan(tangan_pemain)
 
-def susun_panel_pemain(nama, tangan_pemain):
+def data_panel_pemain(nama, tangan_pemain, selesai=False):
     """Menyiapkan data untuk _panel_pemain.html."""
     status = status_tangan(tangan_pemain)
     return {
@@ -53,5 +53,5 @@ def susun_panel_pemain(nama, tangan_pemain):
         "total": hitung_nilai_tangan(tangan_pemain),
         "blackjack": status == "blackjack",
         "bust": status == "bust",
-        "selesai": status != "lanjut",
+        "selesai": selesai or status != "lanjut",
     }
