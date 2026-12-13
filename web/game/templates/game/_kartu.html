@@ -3,3 +3,23 @@
 {# FILE         : web/game/templates/game/_kartu.html                           #}
 {# DESKRIPSI    : Komponen tampilan satu kartu remi atau kartu tertutup [??].   #}
 {# ============================================================================ #}
+{% if tertutup %}
+    <div class="kartu-remi kartu-tertutup" aria-label="Kartu tertutup">
+        <span class="kartu-tertutup-label">[??]</span>
+    </div>
+{% else %}
+    <div class="kartu-remi {% if kartu.1 == '♥' or kartu.1 == '♦' %}kartu-merah{% else %}kartu-hitam{% endif %}"
+         aria-label="Kartu {{ kartu.0 }}{{ kartu.1 }}">
+        <div class="kartu-sudut">
+            <span>{{ kartu.0 }}</span>
+            <span>{{ kartu.1 }}</span>
+        </div>
+        <div class="kartu-simbol-tengah">
+            {{ kartu.1 }}
+        </div>
+        <div class="kartu-sudut kartu-sudut-bawah">
+            <span>{{ kartu.0 }}</span>
+            <span>{{ kartu.1 }}</span>
+        </div>
+    </div>
+{% endif %}

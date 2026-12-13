@@ -3,3 +3,67 @@
 {# FILE         : web/game/templates/game/base.html                             #}
 {# DESKRIPSI    : Layout dasar aplikasi dengan Bootstrap 5, judul, dan CSS.     #}
 {# ============================================================================ #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Blackjack PBO{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'game/css/kartu.css' %}">
+</head>
+<body class="bg-blackjack">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-blackjack mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'menu' %}">
+                🃏 BLACKJACK PBO
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navBlackjack" aria-controls="navBlackjack" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navBlackjack">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'menu' %}">Menu Utama</a>
+                    </li>
+                    <li class="nav-item">
+                        {% if request.session.ronde_aktif %}
+                            <a class="nav-link" href="{% url 'meja' %}">Meja Permainan</a>
+                        {% else %}
+                            <a class="nav-link" href="{% url 'mulai' %}">Main</a>
+                        {% endif %}
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'aturan' %}">Aturan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'papan_skor' %}">Papan Skor</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container pb-5 flex-grow-1">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="text-center py-3 text-white-50 small border-top border-light border-opacity-10">
+        <div class="container">
+            Tugas UAS Pemrograman Berbasis Objek &mdash; Tanpa Taruhan / Unsur Perjudian (Hanya Skor Permainan)
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
