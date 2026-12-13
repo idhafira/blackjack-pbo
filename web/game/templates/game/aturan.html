@@ -3,3 +3,44 @@
 {# FILE         : web/game/templates/game/aturan.html                           #}
 {# DESKRIPSI    : Halaman Aturan Permainan (diadaptasi dari tampilkan_aturan).  #}
 {# ============================================================================ #}
+
+{% extends "game/base.html" %}
+
+{% block title %}Aturan Permainan - Blackjack PBO{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="panel-konten p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                <div>
+                    <h2 class="fw-bold mb-1">📖 Aturan Permainan</h2>
+                    <p class="text-muted mb-0">Ketentuan resmi permainan Blackjack PBO</p>
+                </div>
+                <span class="fs-1">🃏</span>
+            </div>
+
+            <ol class="list-group list-group-numbered mb-4">
+                {% for butir in daftar_aturan %}
+                    <li class="list-group-item py-3">{{ butir }}</li>
+                {% endfor %}
+            </ol>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-between">
+                <a href="{% url 'menu' %}" class="btn btn-outline-secondary px-4">
+                    &larr; Kembali ke Menu
+                </a>
+                {% if request.session.ronde_aktif %}
+                    <a href="{% url 'meja' %}" class="btn btn-success fw-bold px-4">
+                        Kembali ke Meja &rarr;
+                    </a>
+                {% else %}
+                    <a href="{% url 'mulai' %}" class="btn btn-success fw-bold px-4">
+                        Mulai Bermain &rarr;
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
