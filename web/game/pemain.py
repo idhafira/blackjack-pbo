@@ -1,4 +1,10 @@
-"""pemain.py - Validasi nama dan aksi pemain untuk Blackjack web."""
+# =============================================================================
+# BAGIAN TUGAS : Rizma Sabina (C050425045)
+# FILE         : web/game/pemain.py
+# DESKRIPSI    : Validasi nama pemain, pemisahan aksi Hit dan Stand tanpa
+#                input()/print(), fitur Auto-Stand pada total 21, serta
+#                penyusunan data konteks untuk _panel_pemain.html (Yazid).
+# ============================================================================= 
 
 from .kartu import bagikan
 from .logika import cek_blackjack, cek_bust, hitung_nilai_tangan
@@ -37,3 +43,15 @@ def aksi_hit(tangan_pemain, dek, bekas):
 def aksi_stand(tangan_pemain):
     """Mengakhiri giliran dan mengembalikan total nilai pemain."""
     return hitung_nilai_tangan(tangan_pemain)
+
+def susun_panel_pemain(nama, tangan_pemain):
+    """Menyiapkan data untuk _panel_pemain.html."""
+    status = status_tangan(tangan_pemain)
+    return {
+        "nama": nama,
+        "kartu": tangan_pemain,
+        "total": hitung_nilai_tangan(tangan_pemain),
+        "blackjack": status == "blackjack",
+        "bust": status == "bust",
+        "selesai": status != "lanjut",
+    }
