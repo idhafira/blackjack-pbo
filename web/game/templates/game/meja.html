@@ -4,3 +4,35 @@
 {# DESKRIPSI    : Template halaman Meja Permainan yang menyatukan panel dealer, #}
 {#                panel pemain, dan panel hasil akhir ronde.                    #}
 {# ============================================================================ #}
+{% extends "game/base.html" %}
+
+{% block title %}Ronde ke-{{ ronde_ke }} - Meja Blackjack{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+        <span class="badge text-bg-light fs-6">Ronde ke-{{ ronde_ke }}</span>
+        {% if blackjack_awal %}
+            <span class="badge text-bg-warning fs-6 ms-1">⚡ Ada BLACKJACK di awal ronde!</span>
+        {% endif %}
+    </div>
+    <div class="small text-white-50">
+        Pemain: <strong class="text-white">{{ nama }}</strong> &bull;
+        Skor: <span class="text-success fw-semibold">{{ skor.menang }}M</span> /
+        <span class="text-danger fw-semibold">{{ skor.kalah }}K</span> /
+        <span class="text-warning fw-semibold">{{ skor.seri }}S</span>
+        (<a href="{% url 'papan_skor' %}" class="link-light">Papan Skor</a>)
+    </div>
+</div>
+
+{# Panel Hasil Ronde (milik Varel) ditampilkan di atas meja saat ronde selesai #}
+{% if ronde_selesai and hasil_ronde %}
+    {% include "game/_hasil.html" %}
+{% endif %}
+
+{# Panel Dealer (milik Varel) #}
+{% include "game/_panel_dealer.html" %}
+
+{# Panel Pemain (milik Yazid & Rizma) #}
+{% include "game/_panel_pemain.html" %}
+{% endblock %}

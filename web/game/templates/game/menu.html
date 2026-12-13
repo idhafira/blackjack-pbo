@@ -3,3 +3,72 @@
 {# FILE         : web/game/templates/game/menu.html                             #}
 {# DESKRIPSI    : Template halaman Menu Utama (Main, Aturan, Papan Skor, Reset) #}
 {# ============================================================================ #}
+{% extends "game/base.html" %}
+
+{% block title %}Menu Utama - Blackjack PBO{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-xl-6">
+        <div class="panel-meja p-4 p-md-5 text-center">
+            <div class="display-4 mb-2">♠️ ♥️ 🃏 ♦️ ♣️</div>
+            <h1 class="fw-bold mb-2">BLACKJACK</h1>
+            <p class="text-white-50 mb-4">
+                Permainan kartu mendekati 21 &mdash; tanpa taruhan atau uang, murni strategi dan papan skor.
+            </p>
+
+            {% if nama %}
+                <div class="alert alert-light text-dark text-start d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                    <div>
+                        <div class="fw-bold">👋 Halo, {{ nama }}!</div>
+                        <div class="small text-muted">
+                            Total {{ total_ronde }} ronde &bull; Menang: {{ skor.menang }} &bull; Kalah: {{ skor.kalah }} &bull; Seri: {{ skor.seri }}
+                        </div>
+                    </div>
+                    <a href="{% url 'mulai' %}?ganti=1" class="btn btn-sm btn-outline-secondary">
+                        Ganti Nama
+                    </a>
+                </div>
+            {% endif %}
+
+            <div class="d-grid gap-3">
+                {% if ronde_aktif %}
+                    <a href="{% url 'meja' %}" class="btn btn-warning btn-lg fw-bold">
+                        1. Lanjutkan Ronde Aktif
+                    </a>
+                {% elif nama %}
+                    <form method="post" action="{% url 'mulai' %}" class="d-grid">
+                        {% csrf_token %}
+                        <input type="hidden" name="nama" value="{{ nama }}">
+                        <button type="submit" class="btn btn-warning btn-lg fw-bold">
+                            1. Main
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'mulai' %}" class="btn btn-warning btn-lg fw-bold">
+                        1. Main
+                    </a>
+                {% endif %}
+
+                <a href="{% url 'aturan' %}" class="btn btn-outline-light btn-lg">
+                    2. Aturan Permainan
+                </a>
+
+                <a href="{% url 'papan_skor' %}" class="btn btn-outline-light btn-lg">
+                    3. Lihat Skor Sekarang
+                </a>
+
+                {% if nama %}
+                    <form method="post" action="{% url 'menu' %}" class="d-grid">
+                        {% csrf_token %}
+                        <input type="hidden" name="aksi" value="keluar">
+                        <button type="submit" class="btn btn-outline-danger btn-lg">
+                            4. Keluar / Akhiri Sesi {{ nama }}
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
