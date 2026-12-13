@@ -4,3 +4,44 @@
 {# FILE         : web/game/templates/game/_panel_pemain.html                    #}
 {# DESKRIPSI    : Panel kartu pemain, total nilai, dan tombol aksi Hit / Stand. #}
 {# ============================================================================ #}
+<section class="panel-meja p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+            <span class="text-uppercase small text-white-50 fw-semibold">Giliran Pemain</span>
+            <h4 class="mb-0 fw-bold">🧑 {{ panel_pemain.nama }}</h4>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            {% if panel_pemain.blackjack %}
+                <span class="badge text-bg-warning">🃏 BLACKJACK!</span>
+            {% elif panel_pemain.bust %}
+                <span class="badge text-bg-danger">💥 BUST (&gt; 21)</span>
+            {% elif panel_pemain.total == 21 %}
+                <span class="badge text-bg-success">🎯 Tepat 21</span>
+            {% endif %}
+            <span class="badge-total">Total: {{ panel_pemain.total }}</span>
+        </div>
+    </div>
+
+    <div class="daftar-kartu mb-3">
+        {% for k in panel_pemain.kartu %}
+            {% include "game/_kartu.html" with kartu=k %}
+        {% endfor %}
+    </div>
+
+    {% if not panel_pemain.selesai %}
+        <div class="d-flex flex-wrap gap-2 pt-2 border-top border-light border-opacity-10">
+            <form method="post" action="{% url 'hit' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-warning fw-bold px-4">
+                    👉 Hit (Ambil Kartu)
+                </button>
+            </form>
+            <form method="post" action="{% url 'stand' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-light fw-bold px-4">
+                    ✋ Stand (Berhenti)
+                </button>
+            </form>
+        </div>
+    {% endif %}
+</section>
