@@ -3,3 +3,33 @@
 {# FILE         : web/game/templates/game/_panel_dealer.html                    #}
 {# DESKRIPSI    : Panel kartu dealer (mendukung kartu tertutup [??] & terbuka). #}
 {# ============================================================================ #}
+
+<section class="panel-meja p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+            <span class="text-uppercase small text-white-50 fw-semibold">Komputer</span>
+            <h4 class="mb-0 fw-bold">🎩 Dealer</h4>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            {% if not panel_dealer.tertutup %}
+                {% if panel_dealer.blackjack %}
+                    <span class="badge text-bg-warning">🃏 BLACKJACK!</span>
+                {% elif panel_dealer.bust %}
+                    <span class="badge text-bg-danger">💥 BUST (&gt; 21)</span>
+                {% endif %}
+            {% else %}
+                <span class="badge text-bg-secondary">1 Kartu Tertutup</span>
+            {% endif %}
+            <span class="badge-total">Total: {{ panel_dealer.total }}</span>
+        </div>
+    </div>
+
+    <div class="daftar-kartu">
+        {% for k in panel_dealer.kartu_terbuka %}
+            {% include "game/_kartu.html" with kartu=k %}
+        {% endfor %}
+        {% if panel_dealer.tertutup %}
+            {% include "game/_kartu.html" with tertutup=True %}
+        {% endif %}
+    </div>
+</section>

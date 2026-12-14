@@ -4,3 +4,98 @@
 {# DESKRIPSI    : Halaman Papan Skor (menang, kalah, seri, blackjack,           #}
 {#                total ronde, dan persentase kemenangan).                      #}
 {# ============================================================================ #}
+{% extends "game/base.html" %}
+
+{% block title %}Papan Skor - Blackjack PBO{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="panel-konten p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                <div>
+                    <h2 class="fw-bold mb-1">📊 Papan Skor</h2>
+                    <p class="text-muted mb-0">
+                        {% if nama %}
+                            Pemain aktif: <strong>{{ nama }}</strong>
+                        {% else %}
+                            Belum ada sesi pemain aktif (skor masih kosong)
+                        {% endif %}
+                    </p>
+                </div>
+                <span class="fs-1">🏆</span>
+            </div>
+
+            <div class="row g-3 mb-4 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded-3 bg-success bg-opacity-10 border border-success border-opacity-25">
+                        <div class="small text-success fw-semibold">Menang</div>
+                        <div class="display-6 fw-bold text-success">{{ skor.menang }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded-3 bg-danger bg-opacity-10 border border-danger border-opacity-25">
+                        <div class="small text-danger fw-semibold">Kalah</div>
+                        <div class="display-6 fw-bold text-danger">{{ skor.kalah }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded-3 bg-warning bg-opacity-10 border border-warning border-opacity-25">
+                        <div class="small text-dark fw-semibold">Seri</div>
+                        <div class="display-6 fw-bold text-dark">{{ skor.seri }}</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25">
+                        <div class="small text-primary fw-semibold">Blackjack</div>
+                        <div class="display-6 fw-bold text-primary">{{ skor.blackjack }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered align-middle mb-0">
+                    <tbody>
+                        <tr>
+                            <th class="bg-light w-50">Nama Pemain</th>
+                            <td>{{ nama|default:"-" }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Total Ronde Dimainkan</th>
+                            <td><strong>{{ total_ronde }}</strong> ronde</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Persentase Kemenangan</th>
+                            <td><strong>{{ persen_menang|floatformat:1 }}%</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-between">
+                <a href="{% url 'menu' %}" class="btn btn-outline-secondary px-4">
+                    &larr; Kembali ke Menu
+                </a>
+
+                {% if ronde_aktif %}
+                    <a href="{% url 'meja' %}" class="btn btn-success fw-bold px-4">
+                        Lanjutkan Ronde &rarr;
+                    </a>
+                {% elif nama %}
+                    <form method="post" action="{% url 'mulai' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="nama" value="{{ nama }}">
+                        <button type="submit" class="btn btn-success fw-bold px-4">
+                            Main Ronde Baru &rarr;
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'mulai' %}" class="btn btn-success fw-bold px-4">
+                        Mulai Bermain &rarr;
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
